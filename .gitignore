@@ -8,10 +8,10 @@
 **theory/
 **CLAUDE.md
 
-# ignore testdata directory
-**test*/
-**test*
-**test.*
+# ignore generated testdata directories (the tests/ suite itself is tracked)
+**testdata/
+**testData/
+**test_data/
 
 # ignore data directories
 **Data/

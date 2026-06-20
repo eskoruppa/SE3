@@ -478,10 +478,7 @@ with `sqrtm(g) @ sqrtm(g) == g` for `g` inside the exp/log domain.
   and caches every kernel (~60–90 s cold); later runs reload from disk in a couple
   of seconds.
 
-See [`docs/conventions.md`](docs/conventions.md) for the full development
-convention and [`docs/functions.md`](docs/functions.md) for the
-manuscript-cross-referenced function inventory. The underlying derivations are in
-[`theory/App_SE3.tex`](theory/App_SE3.tex).
+The underlying derivations are in [`theory/App_SE3.tex`](theory/App_SE3.tex).
 
 ---
 
