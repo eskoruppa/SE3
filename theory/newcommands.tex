@@ -1,0 +1,347 @@
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Textcolors
+\newcommand{\es}	[1]	{\textcolor{blue}{#1}}
+\newcommand{\esc}	[1]	{\es{[\textbf{ES:} #1]}}
+\newcommand{\ess}	[1]	{\es{[\textbf{Suggestion:} #1]}}
+\newcommand{\essout}[1]	{\es{\sout{#1}}}
+
+\newcommand{\hs}	[1]	{\textcolor{red}{#1}}
+\newcommand{\hsug}	[1]	{\hs{[\textbf{Suggestion:} #1]}}
+\newcommand{\hssout}[1]	{\hs{\sout{#1}}}
+
+\newcommand{\my}	[1]	{\textcolor{purple}{#1}}
+\newcommand{\myc}	[1]	{\my{[\textbf{MY:} #1]}}
+\newcommand{\mys}	[1]	{\my{[\textbf{Suggestion:} #1]}}
+\newcommand{\mysout}[1]	{\my{\sout{#1}}}
+
+\newcommand{\todo}  [1]	{\textcolor{orange}{[#1]}}
+\newcommand{\response}[1] {\textcolor{teal}{[RESPONSE: #1]}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Article lists
+\newcommand{\ritem}[3] {\item \textbf{#1} \quad $\|$ \quad #2 \quad $\|$ \quad #3}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% References
+\newcommand{\Eqref}[1] {Eq.~(\ref{#1})}
+\renewcommand{\eqref}[1] {(\ref{#1})}
+\newcommand{\Figref}[1] {Fig.~(\ref{#1})}
+\newcommand{\figref}[1] {\ref{#1}}
+\newcommand{\appref}[1] {Appendix~\ref{#1}}
+\newcommand{\secref}[1] {Section~\ref{#1}}
+\newcommand{\Refcite}[1]{Ref.~\cite{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% General
+\newcommand{\n}[0]{\nonumber \\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% constants
+\newcommand{\kt}{k_\mathrm{B}T}
+\newcommand{\ho}{\mathrm{h.o.}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Vectors
+\renewcommand{\vec}[1]{\mathbf{#1}}
+\newcommand{\uvec}[1]{\widehat{\vec{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Symbols
+\newcommand{\ident}[0]{\mathbbm{1}}
+\newcommand{\tp}[0]{\intercal}
+
+\newcommand{\mM}{$\mu M$ }
+\newcommand{\bigO}[1]{\mathcal{O}\left(#1\right)}
+\newcommand{\SOT}[0]{\mathrm{SO}(3)}
+\newcommand{\sot}[0]{\mathfrak{so}(3)}
+\newcommand{\SET}[0]{\mathrm{SE}(3)}
+\newcommand{\nvt}{\vec{0}^\tp}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% maps
+\renewcommand{\hm}[1]{\widehat{#1}}
+\newcommand{\vecmap}[0]{\mathrm{vec}}
+\newcommand{\hatmap}[0]{\mathrm{hat}}
+\newcommand{\Ad}[0]{\mathrm{Ad}}
+\newcommand{\tr}[0]{\mathrm{tr}}
+\newcommand{\cayeul}[1][]{\vec{f}_{\mat\hrm{eul}#1}}
+\newcommand{\eulcay}[1][]{\vec{f}_{\mathrm{eul}#1}^{-1}}
+\newcommand{\pmap}[0]{\mathcal{P}}
+\newcommand{\ipmap}[0]{\mathcal{P}^{-1}}
+\newcommand{\totaltrans}[1]{\bar{#1}}
+
+\newcommand{\stack}[1]{{\underset{#1}{\mathrm{stack}}}}
+\newcommand{\stackupperbound}[2]{{\overset{#2}{\underset{#1}{\mathrm{stack}}}}}
+\newcommand{\sta}[0]{\mathrm{stack}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Hamiltonian
+\newcommand{\ham}[0]{\mathcal{H}}
+\newcommand{\bham}[0]{\beta\ham}
+\newcommand{\dd}[0]{\mathrm{d}}
+\newcommand{\DD}[0]{D}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Symbol Definitions
+
+\newcommand{\static}[0]{0}
+\newcommand{\dynamic}[0]{\Delta}
+\newcommand{\compr}[0]{\mathrm{c}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Triads
+
+\newcommand{\tsesub}[1]{\raisebox{-0.2ex}{\(\scriptstyle#1\)}}
+\newcommand{\tsebase}{\mathcal{\tau}}
+
+\newcommand{\tse}[1][]{\tsebase_{\tsesub{#1}}}
+\newcommand{\tseph}[1][]{\tsebase_{\tsesub{#1}}^{\phantom{\tp}}}
+\newcommand{\tseinv}[1][]{\tsebase_{\tsesub{#1}}^{-1}}
+
+% soft constraint triads
+\newcommand{\tses}[1][]{\tsebase_{\tsesub{\static#1}}}
+\newcommand{\tsesinv}[1][]{\tsebase_{\tsesub{\static#1}}^{-1}}
+\newcommand{\tsesph}[1][]{\tsebase_{\tsesub{\static#1}}^{\phantom{1}}}
+
+\newcommand{\tsed}[1][]{\tsebase_{\tsesub{\dynamic#1}}}
+\newcommand{\tsedinv}[1][]{\tsebase_{\tsesub{\dynamic#1}}^{-1}}
+\newcommand{\tsedph}[1][]{\tsebase_{\tsesub{\dynamic#1}}^{\phantom{1}}}
+
+\newcommand{\tsec}[1][]{\tsebase_{\tsesub{\compr#1}}}
+\newcommand{\tsecinv}[1][]{\tsebase_{\tsesub{\compr#1}}^{-1}}
+\newcommand{\tsecph}[1][]{\tsebase_{\tsesub{\compr#1}}^{\phantom{1}}}
+
+\newcommand{\tseprime}[1][]{\tsebase_{\tsesub{#1}}'}
+\newcommand{\tseprimeph}[1][]{\tsebase_{\tsesub{#1}}'^{\phantom{\tp}}}
+\newcommand{\tseprimeinv}[1][]{\tsebase_{\tsesub{#1}}'^{-1}}
+
+% soft constraint triads
+\newcommand{\tsesprime}[1][]{\tsebase_{\tsesub{\static#1}}'}
+\newcommand{\tsesprimeinv}[1][]{\tsebase_{\tsesub{\static#1}}'^{-1}}
+\newcommand{\tsesprimeph}[1][]{\tsebase_{\tsesub{\static#1}}'^{\phantom{1}}}
+
+\newcommand{\tsedprime}[1][]{\tsebase_{\tsesub{\dynamic#1}}'}
+\newcommand{\tsedprimeinv}[1][]{\tsebase_{\tsesub{\dynamic#1}}'^{-1}}
+\newcommand{\tsedprimeph}[1][]{\tsebase_{\tsesub{\dynamic#1}}'^{\phantom{1}}}
+
+\newcommand{\tsecprime}[1][]{\tsebase_{\tsesub{\compr#1}}'}
+\newcommand{\tsecprimeinv}[1][]{\tsebase_{\tsesub{\compr#1}}'^{-1}}
+\newcommand{\tsecprimeph}[1][]{\tsebase_{\tsesub{\compr#1}}'^{\phantom{1}}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SO(3) elements
+
+\newcommand{\rot}[0]{\mathcal{R}}
+
+% vectors
+\newcommand{\vOm}[1][]{\vec{\Omega}_{#1}}
+\newcommand{\vOms}[1][]{\vec{\Omega}_{\static#1}}
+\newcommand{\vOmd}[1][]{\vec{\Omega}_{\dynamic#1}}
+% antisymmetric tensors
+\newcommand{\hOm}[1][]{\hm{\Omega}_{#1}}
+\newcommand{\hOms}[1][]{\hm{\Omega}_{\static#1}}
+\newcommand{\hOmd}[1][]{\hm{\Omega}_{\dynamic#1}}
+% system vectors
+\newcommand{\tOm}[1][]{\bar{\vec{\Omega}}_{#1}}
+\newcommand{\tOms}[1][]{\bar{\vec{\Omega}}_{\static#1}}
+\newcommand{\tOmd}[1][]{\bar{\vec{\Omega}}_{\dynamic#1}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Triad Coordinates
+
+\newcommand{\vZ}[1][]{\vec{Z}_{#1}}
+\newcommand{\vZs}[1][]{\vec{Z}_{{\static#1}}}
+\newcommand{\vZd}[1][]{\vec{Z}_{{\dynamic#1}}}
+\newcommand{\vZc}[1][]{\vec{Z}_{{\compr#1}}}
+
+\newcommand{\hZ}[1][]{\hm{Z}_{#1}}
+\newcommand{\hZs}[1][]{\hm{Z}_{{\static#1}}}
+\newcommand{\hZd}[1][]{\hm{Z}_{{\dynamic#1}}}
+\newcommand{\hZc}[1][]{\hm{Z}_{{\compr#1}}}
+
+\newcommand{\tZ}[0]{\bar{\vec{Z}}}
+\newcommand{\tZs}[0]{\bar{\vec{Z}}_{\static}}
+\newcommand{\tZd}[0]{\bar{\vec{Z}}_{\dynamic}}
+\newcommand{\tZc}[0]{\bar{\vec{Z}}_{\compr}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Junctions
+
+\newcommand{\gse}[0]{g}
+\newcommand{\gseph}[0]{\gse^{\phantom{1}}}
+\newcommand{\gseinv}[0]{\gse^{-1}}
+
+\newcommand{\sse}[0]{s}
+\newcommand{\sseph}[0]{\sse^{\phantom{1}}}
+\newcommand{\sseinv}[0]{\sse^{-1}}
+
+\newcommand{\dse}[0]{d}
+\newcommand{\dseph}[0]{\dse^{\phantom{1}}}
+\newcommand{\dseinv}[0]{\dse^{-1}}
+
+\newcommand{\dsec}[1][]{\dse_{c#1}}
+\newcommand{\dsecph}[1][]{\dse_{c#1}^{\phantom{1}}}
+\newcommand{\dsecinv}[1][]{\dse_{c#1}^{-1}}
+
+\newcommand{\gsec}[1][]{\gse_{c#1}}
+\newcommand{\gsecph}[1][]{\gse_{c#1}^{\phantom{1}}}
+\newcommand{\gsecinv}[1][]{\gse_{c#1}^{-1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Junction Coordinates
+
+\newcommand{\vY}[1][]{\vec{Y}_{#1}}
+\newcommand{\vYs}[1][]{\vec{Y}_{{\static#1}}}
+\newcommand{\vYd}[1][]{\vec{Y}_{{\dynamic#1}}}
+\newcommand{\vYc}[1][]{\vec{Y}_{{\compr#1}}}
+
+\newcommand{\hY}[1][]{\hm{Y}_{#1}}
+\newcommand{\hYs}[1][]{\hm{Y}_{{\static#1}}}
+\newcommand{\hYd}[1][]{\hm{Y}_{{\dynamic#1}}}
+\newcommand{\hYc}[1][]{\hm{Y}_{{\compr#1}}}
+
+\newcommand{\tY}[0]{\bar{\vec{Y}}}
+\newcommand{\tYs}[0]{\bar{\vec{Y}}_{\static}}
+\newcommand{\tYd}[0]{\bar{\vec{Y}}_{\dynamic}}
+\newcommand{\tYc}[0]{\bar{\vec{Y}}_{\compr}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Composite Junction Sets
+
+\newcommand{\compset}[1]{\mathcal{K}^{(#1)}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Composite Junction Sets
+\newcommand{\NK}{N_K}
+\newcommand{\Nrem}{N_\remainlabel}
+
+\newcommand{\complabel}[0]{\mathrm{K}}
+\newcommand{\remainlabel}[0]{\mathrm{R}}
+
+\newcommand{\tmY}[0]{\bar{\vec{Y}}^\complabel}
+\newcommand{\tmYs}[0]{\tmY_\static}
+\newcommand{\tmYd}[0]{\tmY_\dynamic}
+\newcommand{\tmYdtp}[0]{\left.\tmY_\dynamic\right.^{\!\tp}}
+\newcommand{\tmYc}[0]{\tmY_\compr}
+\newcommand{\tmYctp}[0]{\left.\tmY_\compr\right.^{\!\tp}}
+
+\newcommand{\trY}[0]{\bar{\vec{Y}}^\remainlabel}
+\newcommand{\trYs}[0]{\trY_\static}
+\newcommand{\trYd}[0]{\trY_\dynamic}
+\newcommand{\trYdtp}[0]{\left.\trY_\dynamic\right.^{\!\tp}}
+\newcommand{\trYc}[0]{\trY_\compr}
+\newcommand{\trYctp}[0]{\left.\trY_\compr\right.^{\!\tp}}
+
+\newcommand{\tXi}[0]{\bar{\vec{\Xi}}}
+\newcommand{\tXis}[0]{\tXi_\static}
+\newcommand{\tXid}[0]{\tXi_\dynamic}
+\newcommand{\tXic}[0]{\tXi_\compr}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Composite Matrix definitions
+\newcommand{\MXi}{M_{\Xi}}
+\newcommand{\MR}{M_\remainlabel}
+\newcommand{\MM}{M_\complabel}
+\newcommand{\MC}{M_{\remainlabel\complabel}}
+\newcommand{\tMM}{\tilde{M}_\complabel}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Primed definitions
+
+%primed tmYd and trYd
+\newcommand{\tmYprime}[0]{\bar{\vec{Y}}'^\complabel}
+\newcommand{\tmYsprime}[0]{\tmYprime_\static}
+\newcommand{\tmYdprime}[0]{\tmYprime_\dynamic}
+\newcommand{\tmYdprimetp}[0]{\left.\tmYprime_\dynamic\right.^{\!\tp}}
+\newcommand{\tmYcprime}[0]{\tmYprime_\compr}
+\newcommand{\tmYcprimetp}[0]{\left.\tmYprime_\compr\right.^{\!\tp}}
+
+\newcommand{\trYprime}[0]{\bar{\vec{Y}}'^\remainlabel}
+\newcommand{\trYsprime}[0]{\trYprime_\static}
+\newcommand{\trYdprime}[0]{\trYprime_\dynamic}
+\newcommand{\trYdprimetp}[0]{\left.\trYprime_\dynamic\right.^{\!\tp}}
+\newcommand{\trYcprime}[0]{\trYprime_\compr}
+\newcommand{\trYcprimetp}[0]{\left.\trYprime_\compr\right.^{\!\tp}}
+
+% Composite Matrix definitions
+\newcommand{\MXiprime}{M'_{\Xi'}}
+\newcommand{\MRprime}{M'_\remainlabel}
+\newcommand{\MMprime}{M'_\complabel}
+\newcommand{\MCprime}{M'_{\remainlabel\complabel}}
+\newcommand{\tMMprime}{\tilde{M}'_\complabel}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% left and right jacobians
+\newcommand{\Jrsot}{J_R}
+\newcommand{\Jlsot}{J_L}
+\newcommand{\Jrsotinv}{J_R^{-1}}
+\newcommand{\Jlsotinv}{J_L^{-1}}
+\newcommand{\Jrset}{\mathcal{J}_R}
+\newcommand{\Jlset}{\mathcal{J}_L}
+\newcommand{\Jrsetinv}{\mathcal{J}_R^{-1}}
+\newcommand{\Jlsetinv}{\mathcal{J}_L^{-1}}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Soft Constraint definitions
+
+\newcommand{\combsub}[0]{\mathrm{eff}}
+\newcommand{\Kcomb}[0]{K_\combsub}
+\newcommand{\bmat}[0]{B}
+\newcommand{\bmatm}[1]{B^{-}_{#1}}
+\newcommand{\bmatp}[1]{B^{+}_{#1}}
+
+\newcommand{\bmatmprime}[1]{B'^{-}_{#1}}
+\newcommand{\bmatpprime}[1]{B'^{+}_{#1}}
+
+\newcommand{\vW}{\vec{W}}
+\newcommand{\hW}{\hat{W}}
+\newcommand{\tW}{\bar{\vec{W}}}
+\newcommand{\nuse}{\nu}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Half-step junctions
+\newcommand{\lhj}{{(\mathrm{I})}}
+\newcommand{\rhj}{{(\mathrm{II})}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Energies
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Energies
+\newcommand{\Fenth}{F_\mathrm{enth}}
+\newcommand{\Fentr}{F_\mathrm{fluc}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ADDED BY COPILOT
+
+% Generic SE(3) coordinate 6-vector (used in App_SE3)
+\newcommand{\vX}[1][]{\vec{X}_{#1}}
+\newcommand{\vXs}[1][]{\vec{X}_{{\static#1}}}
+\newcommand{\vXd}[1][]{\vec{X}_{{\dynamic#1}}}
+\newcommand{\hX}[1][]{\hm{X}_{#1}}
+\newcommand{\hXs}[1][]{\hm{X}_{{\static#1}}}
+\newcommand{\hXd}[1][]{\hm{X}_{{\dynamic#1}}}
+\newcommand{\tX}[0]{\bar{\vec{X}}}
+
+% Translational screw coordinate (used in App_SE3)
+\newcommand{\vom}[1][]{\vec{\omega}_{#1}}
+\newcommand{\hvom}[1][]{\hm{\omega}_{#1}}
+
+
+

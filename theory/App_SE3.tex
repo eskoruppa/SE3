@@ -1,0 +1,169 @@
+We collect here the basic properties of $\SOT$ and $\SET$ used throughout this work. We start with $\SOT$ before turning to the full group $\SET$.
+
+\paragraph{SO(3).}
+Rotation matrices are parametrized by the exponential map $\rot = \exp\hOm$, where the generator $\hOm \in \sot$ is the antisymmetric tensor
+\begin{equation}
+    \label{eq:def_hOm}
+    \hOm
+    \equiv
+    \begin{bmatrix}
+        0 & -\Omega_3 & \Omega_2 \\
+        \Omega_3 & 0 & -\Omega_1 \\
+        -\Omega_2 & \Omega_1 & 0 \\
+    \end{bmatrix}
+\end{equation}
+built from the Euler vector $\vOm = [\Omega_1,\Omega_2,\Omega_3]^\tp \in \mathbb{R}^3$, which encodes the rotation axis and angle $\Omega = \|\vOm\|$. The mutually inverse maps between vectors and generators are the hat map and vector map,
+\begin{equation}
+    \label{eq:hatmap_so3}
+    \hatmap(\vOm) \equiv \hOm,
+    \qquad
+    \vecmap(\hOm) \equiv \vOm.
+\end{equation}
+Two useful identities follow directly from these definitions. First, the Lie bracket maps to the cross product,
+\begin{equation}
+    \label{eq:liebracket_so3}
+    \vecmap\!\left([\hOm[1],\hOm[2]]\right) = \hOm[1]\vOm[2] = -\hOm[2]\vOm[1].
+\end{equation}
+Second, conjugation by a rotation acts as the rotation on the generator,
+\begin{equation}
+    \label{eq:adj_so3}
+    \rot\,\hOm\,\rot^\tp = \widehat{\rot\vOm}.
+\end{equation}
+Closed-form evaluation of the exponential is given by the Rodrigues formula
+\begin{equation}
+    \label{eq:rodrigues_so3}
+    \exp\hOm = \ident + \sin\Omega\,\hOm + (1-\cos\Omega)\,\hOm^2,
+\end{equation}
+with inverse
+\begin{equation}
+    \label{eq:inv_rodrigues_so3}
+    \vOm = \frac{\Omega}{2\sin\Omega}\,\vecmap\!\left(\rot - \rot^\tp\right),
+    \qquad \tr\rot = 1 + 2\cos\Omega.
+\end{equation}
+The right and left Jacobians linearize the exponential map around a given point, i.e., for small $\delta\vOm$,
+\begin{align}
+    \label{eq:bch_so3}
+    \exp\!\left(\hOm + \delta\hOm\right)
+    &\approx \exp\!\left(\hOm\right)\exp\!\left(\hatmap\!\left[\Jrsot (\vOm)\,\delta\vOm\right]\right)
+    \n
+    &\approx \exp\!\left(\hatmap\!\left[\Jlsot (\vOm)\,\delta\vOm\right]\right)\exp\!\left(\hOm\right).
+\end{align}
+The right Jacobian is given by
+\begin{equation}
+    \label{eq:jr_so3}
+    \Jrsot (\vOm) = \ident - \frac{1-\cos\Omega}{\Omega^2}\,\hOm + \frac{\Omega - \sin\Omega}{\Omega^3}\,\hOm^2,
+\end{equation}
+and the left Jacobian satisfies
+\begin{equation}
+    \label{eq:relation_jl_jr_so3}
+    \Jlsot (\vOm) = \Jrsot (-\vOm) = \Jrsot ^\tp(\vOm) = \rot\,\Jrsot (\vOm).
+\end{equation}
+Since $\rot$, $\Jlsot $, $\Jrsot $ are all power series of $\hOm$, they commute with each other.
+
+\paragraph{SE(3).}
+Elements of $\SET$ are written as $4\times4$ matrices $g = \begin{bmatrix}R & \vec{r}\\\nvt & 1\end{bmatrix}$ with $R \in \SOT$ and $\vec{r} \in \mathbb{R}^3$. They are parametrized by the exponential map $g = \exp\hX$, where the generator $\hX \in \mathfrak{se}(3)$ takes the block form
+\begin{equation}
+    \label{eq:def_hX}
+    \hX
+    \equiv
+    \begin{bmatrix}
+        \hOm & \vom \\
+        \nvt & 0 \\
+    \end{bmatrix},
+\end{equation}
+with $\hOm \in \sot$ and $\vom \in \mathbb{R}^3$. The six independent parameters of $\hX$ are collected in the coordinate six-vector $\vX = [\vOm^\tp, \vom^\tp]^\tp$, where $\vOm$ is the rotational Euler vector and $\vom$ the translational screw component. The hat and vector maps extend accordingly,
+\begin{equation}
+    \label{eq:hatmap_se3}
+    \hatmap(\vX) \equiv \hX,
+    \qquad
+    \vecmap(\hX) \equiv \vX,
+\end{equation}
+and the inverse transformation is $\hX = \log g$. The Lie bracket of $\mathfrak{se}(3)$ is governed by the $6\times6$ small adjoint matrix,
+\begin{equation}
+    \label{eq:liebracket_se3}
+    \vecmap\!\left([\hX[1],\hX[2]]\right) = \mathrm{ad}_{\vX[1]}\,\vX[2],
+    \qquad
+    \mathrm{ad}_{\vX} = \begin{bmatrix} \hOm & 0 \\ \hvom & \hOm \end{bmatrix},
+\end{equation}
+which is antisymmetric: $\mathrm{ad}_{\vX[1]}\vX[2] = -\mathrm{ad}_{\vX[2]}\vX[1]$. The large adjoint $\Ad_g$ extends \Eqref{eq:adj_so3} to the full group,
+\begin{equation}
+    \label{eq:adj_se3}
+    g\,\hX\, g^{-1} = \widehat{\Ad_g \vX},
+    \qquad
+    \Ad_g = \begin{bmatrix} R & 0 \\ \hat{\vec{r}}\,R & R \end{bmatrix}.
+\end{equation}
+In particular, since $g^{-1} = \begin{bmatrix}R^\tp & -R^\tp\vec{r}\\\nvt & 1\end{bmatrix}$, this identity yields
+\begin{equation}
+    \label{eq:adj_exp_se3}
+    \sse^{-1} \exp\!\left( \hXd \right) \sse
+    =
+    \exp\!\left( \widehat{\Ad_{\sseinv} \vXd} \right),
+\end{equation}
+a relation used extensively when constructing composite junctions. The closed-form exponential is
+\begin{equation}
+    \label{eq:rodrigues_se3}
+    \exp \hX =
+    \begin{bmatrix}
+        R & \Jlsot (\vOm)\,\vom \\
+        \nvt & 1
+    \end{bmatrix},
+\end{equation}
+where $R = \exp\hOm$ and $\Jlsot$ are given by \Eqref{eq:rodrigues_so3} and \Eqref{eq:relation_jl_jr_so3}, respectively. The inverse reads
+\begin{equation}
+    \label{eq:log_se3}
+    \log g =
+    \begin{bmatrix}
+        \log R & \Jlsot^{-1}(\vOm)\,\vec{r} \\
+        \nvt & 0
+    \end{bmatrix}.
+\end{equation}
+The right and left Jacobians of $\SET$ linearize the exponential map analogously to \Eqref{eq:bch_so3},
+\begin{align}
+    \label{eq:bch_se3}
+    \exp \left( \hX + \delta \hX \right)
+    &\approx \exp\!\left(\hX\right) \exp\!\left( \hatmap\!\left[\Jrset(\vX)\, \delta \vX\right] \right)
+    \n
+    &\approx \exp\!\left( \hatmap\!\left[\Jlset (\vX)\, \delta \vX\right] \right) \exp\!\left(\hX\right),
+\end{align}
+and are given in block form by
+\begin{equation}
+    \label{eq:jr_se3}
+    \Jrset(\vX) =
+    \begin{bmatrix}
+        \Jrsot (\vOm) & 0 \\
+        Q_R(\vOm,\vom) & \Jrsot (\vOm)
+    \end{bmatrix},
+\end{equation}
+where $\Jrsot (\vOm)$ is the $\SOT$ right Jacobian \eqref{eq:jr_so3}. The off-diagonal block is
+\begin{align}
+    \label{eq:QR_se3}
+    Q_R &= \frac{1}{2}\hvom
+    + c_1\!\left(\hOm\hvom + \hvom\hOm + \hOm\hvom\hOm\right)
+    \n
+    &\quad - c_2\!\left(\hOm^2\hvom + \hvom\hOm^2 - 3\hOm\hvom\hOm\right)
+    \n
+    &\quad - \frac{c_2-3c_3}{2}\left(\hOm\hvom\hOm^2 + \hOm^2\hvom\hOm\right),
+\end{align}
+with coefficients
+\begin{align}
+    \label{eq:QR_coeffs}
+    c_1 &= \frac{\Omega - \sin\Omega}{\Omega^3}, \nonumber\\
+    c_2 &= \frac{\Omega^2 + 2\cos\Omega - 2}{2\,\Omega^4}, \nonumber\\
+    c_3 &= \frac{2\Omega - 3\sin\Omega + \Omega\cos\Omega}{2\,\Omega^5}.
+\end{align}
+The right and left Jacobians are related by
+\begin{equation}
+    \label{eq:relation_jl_jr_se3}
+    \Jlset(\vX) = \Jrset(-\vX) = \Ad_g\,\Jrset(\vX),
+\end{equation}
+where $g = \exp\hX$. As in \Eqref{eq:bch_so3}, these relations are first-order approximations valid for small $\delta\vX$.
+
+A useful corollary of \Eqref{eq:bch_se3} that is invoked repeatedly throughout the main text concerns the case in which a small group element sits to the \emph{right} of a finite group element in a product of exponentials. Inverting the relation between the additive increment $\delta\vX$ in the exponent and the multiplicative small element $\Jrset(\vX)\,\delta\vX$ on the right of $\exp(\hX)$ yields
+\begin{equation}
+    \label{eq:rj_corollary_se3}
+    \exp(\hX)\,\exp(\hatmap[\vec{\eta}])
+    \;\approx\;
+    \exp\!\left( \hatmap\!\left[\vX + \Jrsetinv(\vX)\,\vec{\eta}\right] \right),
+    \qquad \vec{\eta} \to 0,
+\end{equation}
+i.e., the \emph{inverse} of the right Jacobian appears when the small increment $\vec{\eta}$ is appended on the right rather than inserted inside the same exponential. By contrast, when a finite element $\exp(\hX)$ is canceled against its inverse from the left, $\exp(-\hX)\exp(\hX+\delta\hX)\approx\exp(\hatmap[\Jrset(\vX)\,\delta\vX])$, and $\Jrset$ itself acts directly on the increment without inversion. The distinction between these two cases determines whether $\Jrset$ or $\Jrsetinv$ enters in subsequent linearizations on $\SET$.

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "se3"
+version = "0.1.0"
+description = "Closed-form SO(3)/SE(3) Lie-group toolbox (batched, numba-accelerated)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Enrico Skoruppa", email = "enrico.skoruppa@gmail.com" },
+]
+keywords = ["SE3", "SO3", "Lie group", "rotation", "rigid body", "robotics", "exponential map"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.20",
+]
+
+[project.optional-dependencies]
+# Optional JIT acceleration. Without numba the package runs in pure-NumPy mode.
+numba = ["numba"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/eskoruppa/SE3"
+Repository = "https://github.com/eskoruppa/SE3"
+
+# pyConDec is vendored under se3/pyConDec/ and exposed here as the top-level
+# `pycondec` package so that `se3/_pycondec.py` resolves it after install.
+[tool.setuptools]
+packages = ["se3", "pycondec"]
+
+[tool.setuptools.package-dir]
+se3 = "se3"
+pycondec = "se3/pyConDec/pycondec"
